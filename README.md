@@ -19,6 +19,8 @@
 
 Tecnure Serveis actuó como proveedor tecnológico externo, asumiendo todas las funciones de un departamento de TI interno: diseño de redes, administración de servidores, ciberseguridad, automatización, monitorización y copias de seguridad.
 
+![Tarjeta de Identidad](/screenshots/08-empresa/identidad.png)
+> Datos fictícios
 ---
 
 ## 👥 Equipo
