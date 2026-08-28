@@ -1,4 +1,7 @@
-# 🖥️ Tecnure Serveis — Infraestructura TI para Grup Alimentari Guissona
+#  Tecnure Serveis — Infraestructura TI para Grup Alimentari Guissona
+> Proyecto de consultoría IT para el diseño e implementación de una infraestructura completa de sistemas, redes, ciberseguridad, monitorización y servicios cloud.
+
+> **Calificación final: 10/10** · SMR (Sistemas Microinformáticos y Redes) · IES Thos i Codina · Mataró · 2025–2026
 
 ![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat&logo=debian&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
@@ -9,11 +12,11 @@
 ![Nextcloud](https://img.shields.io/badge/Nextcloud-0082C9?style=flat&logo=nextcloud&logoColor=white)
 ![Nota](https://img.shields.io/badge/Nota-10%2F10-brightgreen?style=flat)
 
-> **Calificación final: 10/10** · SMR (Sistemas Microinformáticos y Redes) · IES Thos i Codina · Mataró · 2025–2026
+
 
 ---
 ![Estructura del proyecto](diagrama-infraestructura-v2.png)
-## 📋 Descripción del proyecto
+## Descripción del proyecto
 
 **Tecnure Serveis** es una consultora informática ficticia creada como proyecto final transversal de **2.º curso de SMR**. El proyecto consiste en la **implantación completa de un departamento de informática desde cero** para **Grup Alimentari Guissona**, una cooperativa agroalimentaria catalana con más de **4.300 empleados** y una facturación anual superior a **15 millones de euros**.
 
@@ -23,7 +26,7 @@ Tecnure Serveis actuó como proveedor tecnológico externo, asumiendo todas las 
 > Datos fictícios
 ---
 
-## 👥 Equipo
+## Equipo
 
 | Miembro | Rol |
 |---------|-----|
@@ -31,7 +34,7 @@ Tecnure Serveis actuó como proveedor tecnológico externo, asumiendo todas las 
 | **Willy Anthony Machuca Sierra** | Responsable de Sistemas Físicos, Redes y Diseño |
 
 ---
-## 🖥️ Hardware
+## Hardware
 ![Raspberry](screenshots/00-server/raspberry.jpg)
 
 | Componente | Detalle |
@@ -48,7 +51,7 @@ Tecnure Serveis actuó como proveedor tecnológico externo, asumiendo todas las 
 | **Dirección IP interna** | 10.3.2.200/24 |
 | **Ubicación** | Casa |
 | **Función principal** | Servidor principal de la infraestructura |
-## 🏗️ Arquitectura
+##  Arquitectura
 
 ```text
 Internet (Fibra DIGI) — IP Pública: 79.xxx.xxx.xxx → guissona.ddns.net
@@ -78,7 +81,7 @@ Raspberry Pi 4 · Debian              Windows Server
 ```
 ---
 
-## 🔧 Tecnologías
+##  Tecnologías
 
 ### Infraestructura y Red
 
@@ -107,7 +110,7 @@ Raspberry Pi 4 · Debian              Windows Server
 
 ---
 
-## 🔒 Ciberseguridad — SOC
+##  Ciberseguridad — SOC
 
 | Capa | Herramienta | Función |
 |------|-------------|----------|
@@ -123,7 +126,7 @@ Raspberry Pi 4 · Debian              Windows Server
 
 ---
 
-## 📊 Monitorización y Registros
+## Monitorización y Registros
 
 | Herramienta | Función |
 |-------------|----------|
@@ -134,7 +137,7 @@ Raspberry Pi 4 · Debian              Windows Server
 
 ---
 
-## 💾 Copias de Seguridad
+##  Copias de Seguridad
 
 - **Bacula + Bacularis:** copias de seguridad empresariales (completas e incrementales).
 - **Almacenamiento:** SSD externo de 500 GB (NAS).
@@ -144,7 +147,7 @@ Raspberry Pi 4 · Debian              Windows Server
 
 
 
-## 📊 Resultados Obtenidos
+##  Resultados Obtenidos
 
 - ✅ **Puntuación de hardening con Lynis: 80/100**
 - ✅ SOC completo: Suricata + Wazuh + n8n SOAR (alertas automáticas a técnicos)
@@ -163,5 +166,5 @@ Raspberry Pi 4 · Debian              Windows Server
 - **Ciclo Formativo:** Sistemas Microinformáticos y Redes (SMR) — 2.º curso
 - **Centro:** IES Thos i Codina · Mataró
 - **Curso académico:** 2025–2026
-- **Calificación:** **10/10 ✨**
+- **Calificación:** 10/10 
 - **Autores:** Amadou Traore Keita y Willy Anthony Machuca Sierra
