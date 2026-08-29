@@ -1,21 +1,37 @@
-#  Tecnure Serveis — Infraestructura TI para Grup Alimentari Guissona
+#  Tecnure Serveis 
 > Proyecto de consultoría IT para el diseño e implementación de una infraestructura completa de sistemas, redes, ciberseguridad, monitorización y servicios cloud.
 
 > **Calificación final: 10/10** · SMR (Sistemas Microinformáticos y Redes) · IES Thos i Codina · Mataró · 2025–2026
 
-![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat&logo=debian&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat&logo=amazonaws&logoColor=white)
-![WireGuard](https://img.shields.io/badge/WireGuard-88171A?style=flat&logo=wireguard&logoColor=white)
-![Apache](https://img.shields.io/badge/Apache2-D22128?style=flat&logo=apache&logoColor=white)
-![Wazuh](https://img.shields.io/badge/Wazuh-blue?style=flat)
-![Nextcloud](https://img.shields.io/badge/Nextcloud-0082C9?style=flat&logo=nextcloud&logoColor=white)
+![Raspberry Pi](https://img.shields.io/badge/-Raspberry%20Pi-C51A4A?logo=raspberrypi&logoColor=white)
+![Debian](https://img.shields.io/badge/-Debian-A81D33?logo=debian&logoColor=white)
+![Docker](https://img.shields.io/badge/-Docker-2496ED?logo=docker&logoColor=white)
+![AWS](https://img.shields.io/badge/-AWS-232F3E?logo=amazonaws&logoColor=white)
+![WireGuard](https://img.shields.io/badge/-WireGuard-88171A?logo=wireguard&logoColor=white)
+![Tailscale](https://img.shields.io/badge/-Tailscale-4A4A4A?logo=tailscale&logoColor=white)
+![Apache](https://img.shields.io/badge/-Apache-D22128?logo=apache&logoColor=white)
+![BIND9](https://img.shields.io/badge/-BIND9-005571?logo=bind9&logoColor=white)
+![WordPress](https://img.shields.io/badge/-WordPress-21759B?logo=wordpress&logoColor=white)
+![Nextcloud](https://img.shields.io/badge/-Nextcloud-0082C9?logo=nextcloud&logoColor=white)
+![n8n](https://img.shields.io/badge/-n8n-EA4B71?logo=n8n&logoColor=white)
+![Let's Encrypt](https://img.shields.io/badge/-Let's%20Encrypt-003A70?logo=letsencrypt&logoColor=white)
+![Wazuh](https://img.shields.io/badge/-Wazuh-4C4C4C?logo=wazuh&logoColor=white)
+![Suricata](https://img.shields.io/badge/-Suricata-F15A24?logo=suricata&logoColor=white)
+![Fail2ban](https://img.shields.io/badge/-Fail2ban-000000?logo=fail2ban&logoColor=white)
+![Kali Linux](https://img.shields.io/badge/-Kali%20Linux-557C94?logo=kalilinux&logoColor=white)
+![Grafana](https://img.shields.io/badge/-Grafana-F46800?logo=grafana&logoColor=white)
+![Prometheus](https://img.shields.io/badge/-Prometheus-E6522C?logo=prometheus&logoColor=white)
+![Graylog](https://img.shields.io/badge/-Graylog-FF3633?logo=graylog&logoColor=white)
+![Wireshark](https://img.shields.io/badge/-Wireshark-1679A7?logo=wireshark&logoColor=white)
+![Bacula](https://img.shields.io/badge/-Bacula-005571?logo=bacula&logoColor=white)
 ![Nota](https://img.shields.io/badge/Nota-10%2F10-brightgreen?style=flat)
 
 
 
 ---
+# Arquitectura de la Infraestructura
 ![Estructura del proyecto](diagrama-infraestructura-v2.png)
+> Diagrama de arquitectura de la infraestructura IT, con la distribución de servidores y servicios, flujos de red, sistemas de seguridad, monitorización, copias de seguridad e integración con servicios cloud.
 ## Descripción del proyecto
 
 **Tecnure Serveis** es una consultora informática ficticia creada como proyecto final transversal de **2.º curso de SMR**. El proyecto consiste en la **implantación completa de un departamento de informática desde cero** para **Grup Alimentari Guissona**, una cooperativa agroalimentaria catalana con más de **4.300 empleados** y una facturación anual superior a **15 millones de euros**.
@@ -85,11 +101,16 @@ Raspberry Pi 4 · Debian              Windows Server
 
 ### Infraestructura y Red
 
+### Infraestructura y Red
+
 - **Topología:** Estrella de estrellas
-- **Servidor:** Raspberry Pi 4 (ARM Cortex-A72, 4 GB RAM, MicroSD de 64 GB)
+- **Servidor principal:** Raspberry Pi 4 (ARM Cortex-A72, 4 GB RAM, MicroSD de 64 GB)
 - **Sistema operativo:** Debian 12 Bookworm
 - **Red:** 10.3.2.0/24 · Switch TP-Link · Fibra DIGI
 - **DDNS:** IP dinámica → `guissona.ddns.net`
+- **Virtualización:** VirtualBox
+- **Máquina virtual:** Windows Server
+- **Servicios virtualizados:** Active Directory + DNS
 
 ### Servicios
 
@@ -99,6 +120,8 @@ Raspberry Pi 4 · Debian              Windows Server
 | Certificados SSL | Let's Encrypt | `guissona.ddns.net` | Público |
 | Correo corporativo | Postfix + Rainloop | `correu.guissona.test` | Privado |
 | Almacenamiento corporativo | Nextcloud | `drive.guissona.test` | Privado |
+| Directorio corporativo | Active Directory | `ad-server.guissona.lan` | Interno |
+| DNS corporativo | Windows Server DNS | `ad-server.guissona.lan` | Interno |
 | FTP Seguro | ProFTPD | `sftp.guissona.test` | Privado |
 | Monitorización | Grafana + Prometheus | `monitor.guissona.test` | Privado |
 | Copias de seguridad | Bacula + Bacularis | `backup.guissona.test` | Privado |
@@ -156,12 +179,13 @@ Raspberry Pi 4 · Debian              Windows Server
 - ✅ VPN redundante: WireGuard (principal) + Tailscale (contingencia)
 - ✅ Copias de seguridad automáticas diarias y semanales con Bacula sobre SSD NAS
 - ✅ Monitorización 24/7 mediante Grafana, Prometheus y Graylog
+- ✅ Documentación del proyecto con más de 90 páginas de contenido y explicación
 
 ---
 
 
 
-## 🎓 Contexto Académico
+## Contexto Académico
 
 - **Ciclo Formativo:** Sistemas Microinformáticos y Redes (SMR) — 2.º curso
 - **Centro:** IES Thos i Codina · Mataró
