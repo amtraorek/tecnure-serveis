@@ -191,7 +191,7 @@ Raspberry Pi 4 · Debian              Windows Server
 - **Centro:** IES Thos i Codina · Mataró
 - **Curso académico:** 2025–2026
 - **Calificación:** 10/10 
-- **Autores:** Amadou Traore Keita y Willy Anthony Machuca Sierra
+- **Integrantes:** Amadou Traore Keita y Willy Anthony Machuca Sierra
 ---
 
 <div align="center">
