@@ -1,206 +1,215 @@
-#  Tecnure Serveis 
-> Proyecto de consultoría IT para el diseño e implementación de una infraestructura completa de sistemas, redes, ciberseguridad, monitorización y servicios cloud.
+# Tecnure Serveis
 
-> **Calificación final: 10/10** · SMR (Sistemas Microinformáticos y Redes) · IES Thos i Codina · Mataró · 2025–2026
+> Proyecto intermodular de 2.º de Sistemas Microinformáticos y Redes (SMR). Diseño e implementación de una infraestructura de sistemas, redes, servicios y seguridad en un entorno de laboratorio.
+
+> **Calificación final: 10/10** · Institut Thos i Codina · Mataró · Curso 2025-2026
+
+El proyecto se desarrolló y defendió en **catalán**, por lo que algunas capturas, diagramas y materiales originales están en ese idioma. Esta documentación del repositorio está en castellano.
 
 ![Raspberry Pi](https://img.shields.io/badge/-Raspberry%20Pi-C51A4A?logo=raspberrypi&logoColor=white)
 ![Debian](https://img.shields.io/badge/-Debian-A81D33?logo=debian&logoColor=white)
+![Windows Server](https://img.shields.io/badge/-Windows%20Server-0078D4)
+![Active Directory](https://img.shields.io/badge/-Active%20Directory-0078D4)
+![VirtualBox](https://img.shields.io/badge/-VirtualBox-183A61?logo=virtualbox&logoColor=white)
 ![Docker](https://img.shields.io/badge/-Docker-2496ED?logo=docker&logoColor=white)
 ![AWS](https://img.shields.io/badge/-AWS-232F3E?logo=amazonaws&logoColor=white)
+
 ![WireGuard](https://img.shields.io/badge/-WireGuard-88171A?logo=wireguard&logoColor=white)
 ![Tailscale](https://img.shields.io/badge/-Tailscale-4A4A4A?logo=tailscale&logoColor=white)
+![No-IP](https://img.shields.io/badge/-No--IP-3E8DCC)
 ![Apache](https://img.shields.io/badge/-Apache-D22128?logo=apache&logoColor=white)
 ![BIND9](https://img.shields.io/badge/-BIND9-005571?logo=bind9&logoColor=white)
+![Let's Encrypt](https://img.shields.io/badge/-Let's%20Encrypt-003A70?logo=letsencrypt&logoColor=white)
+
 ![WordPress](https://img.shields.io/badge/-WordPress-21759B?logo=wordpress&logoColor=white)
 ![Nextcloud](https://img.shields.io/badge/-Nextcloud-0082C9?logo=nextcloud&logoColor=white)
+![ProFTPD](https://img.shields.io/badge/-ProFTPD-555555)
+![Postfix](https://img.shields.io/badge/-Postfix-4A4A4A)
+![RainLoop](https://img.shields.io/badge/-RainLoop-3498DB)
 ![n8n](https://img.shields.io/badge/-n8n-EA4B71?logo=n8n&logoColor=white)
-![Let's Encrypt](https://img.shields.io/badge/-Let's%20Encrypt-003A70?logo=letsencrypt&logoColor=white)
+![Gemini API](https://img.shields.io/badge/-Gemini%20API-4285F4?logo=googlegemini&logoColor=white)
+
 ![Wazuh](https://img.shields.io/badge/-Wazuh-4C4C4C?logo=wazuh&logoColor=white)
 ![Suricata](https://img.shields.io/badge/-Suricata-F15A24?logo=suricata&logoColor=white)
 ![Fail2ban](https://img.shields.io/badge/-Fail2ban-000000?logo=fail2ban&logoColor=white)
+![Lynis](https://img.shields.io/badge/-Lynis-636363)
 ![Kali Linux](https://img.shields.io/badge/-Kali%20Linux-557C94?logo=kalilinux&logoColor=white)
+![Nmap](https://img.shields.io/badge/-Nmap-004B87)
+![Burp Suite](https://img.shields.io/badge/-Burp%20Suite-FF6633?logo=burpsuite&logoColor=white)
+![Nikto](https://img.shields.io/badge/-Nikto-555555)
+![Wireshark](https://img.shields.io/badge/-Wireshark-1679A7?logo=wireshark&logoColor=white)
+
 ![Grafana](https://img.shields.io/badge/-Grafana-F46800?logo=grafana&logoColor=white)
 ![Prometheus](https://img.shields.io/badge/-Prometheus-E6522C?logo=prometheus&logoColor=white)
 ![Graylog](https://img.shields.io/badge/-Graylog-FF3633?logo=graylog&logoColor=white)
-![Wireshark](https://img.shields.io/badge/-Wireshark-1679A7?logo=wireshark&logoColor=white)
 ![Bacula](https://img.shields.io/badge/-Bacula-005571?logo=bacula&logoColor=white)
+![Bacularis](https://img.shields.io/badge/-Bacularis-005571)
 ![Nota](https://img.shields.io/badge/Nota-10%2F10-brightgreen?style=flat)
 
-
-
 ---
-# Arquitectura de la Infraestructura
+
+## Arquitectura de la infraestructura
+
 ![Estructura del proyecto](diagrama-infraestructura-v2.png)
-> Diagrama de arquitectura de la infraestructura IT, con la distribución de servidores y servicios, flujos de red, sistemas de seguridad, monitorización, copias de seguridad e integración con servicios cloud.
+
+> Diagrama de la infraestructura del laboratorio: servidores, redes, servicios, seguridad, monitorización y copias de seguridad. Las referencias a IPS en materiales originales deben interpretarse según la configuración real descrita más abajo.
+
 ## Descripción del proyecto
 
-**Tecnure Serveis** es una consultora informática ficticia creada como proyecto final transversal de **2.º curso de SMR**. El proyecto consiste en la **implantación completa de un departamento de informática desde cero** para **Grup Alimentari Guissona**, una cooperativa agroalimentaria catalana con más de **4.300 empleados** y una facturación anual superior a **15 millones de euros**.
+**Tecnure Serveis** es una consultora informática ficticia que creamos como trabajo final de grado medio. Tomamos como caso de estudio a **Grup Alimentari Guissona (bonÀrea)** y simulamos el despliegue de un departamento informático para sus distintos departamentos.
 
-Tecnure Serveis actuó como proveedor tecnológico externo, asumiendo todas las funciones de un departamento de TI interno: diseño de redes, administración de servidores, ciberseguridad, automatización, monitorización y copias de seguridad.
+No fue un encargo real ni una intervención en la infraestructura de la empresa. Diseñamos la propuesta y montamos un entorno funcional de pruebas sobre una Raspberry Pi, máquinas virtuales y una instancia de AWS Academy.
 
-![Tarjeta de Identidad](/screenshots/08-empresa/identidad.png)
-> Datos fictícios
----
+![Tarjeta de Identidad](screenshots/08-empresa/identidad.png)
+
+> Identidad corporativa utilizada en el proyecto académico; datos ficticios.
 
 ## Equipo
 
-| Miembro | Rol |
-|---------|-----|
-| **Amadou Traore Keita** | Responsable de Infraestructura, Sistemas, Seguridad y Automatización |
-| **Willy Anthony Machuca Sierra** | Responsable de Sistemas Físicos, Redes y Diseño |
+El proyecto lo desarrollamos entre Willy y yo. Nos repartimos las tareas de la siguiente manera:
 
----
+- **Amadou Traore Keita:** me encargué de la Raspberry Pi, el diseño lógico de red y los diagramas, DNS, firewall, WireGuard y Tailscale, No-IP, Apache como proxy inverso y HTTPS. También desplegué Docker, Nextcloud, ProFTPD (SFTP), n8n, Wazuh en AWS, Suricata, Fail2ban y Lynis, y realicé las pruebas de seguridad.
+- **Willy Anthony Machuca Sierra:** se encargó de Windows Server y Active Directory, WordPress, el servidor de correo (Postfix y Rainloop), las copias de seguridad con Bacula/Bacularis, incluidas las pruebas de funcionamiento y recuperación, y la monitorización con Grafana/Prometheus y Graylog.
+
+La documentación técnica y la presentación las elaboramos entre los dos.
+
 ## Hardware
+
 ![Raspberry](screenshots/00-server/raspberry.jpg)
 
 | Componente | Detalle |
 |---|---|
-| **Modelo** | Raspberry Pi 4 Model B |
-| **Fabricante** | Raspberry Pi Foundation |
-| **Año de fabricación** | 2018 |
-| **Procesador** | ARM Cortex-A72, 4 núcleos a 1,5 GHz |
-| **Memoria RAM** | 4 GB LPDDR4-2400 SDRAM |
-| **Almacenamiento** | MicroSD de 64 GB |
-| **Conectividad** | Ethernet Gigabit + Wi-Fi |
-| **Sistema operativo** | Debian 12 (Bookworm) |
-| **Arquitectura** | ARM64 (aarch64) |
-| **Dirección IP interna** | 10.3.2.200/24 |
-| **Ubicación** | Casa |
-| **Función principal** | Servidor principal de la infraestructura |
-##  Arquitectura
+| Modelo | Raspberry Pi 4 Model B |
+| Procesador | ARM Cortex-A72, 4 núcleos a 1,5 GHz |
+| Memoria RAM | 4 GB LPDDR4 |
+| Almacenamiento | MicroSD de 64 GB |
+| Conectividad | Ethernet Gigabit y Wi-Fi |
+| Sistema operativo | Debian 12 (Bookworm), ARM64 |
+| Función | Servidor principal del laboratorio |
+
+## Arquitectura
 
 ```text
-Internet (Fibra DIGI) — IP Pública: 79.xxx.xxx.xxx → guissona.ddns.net
-         │
-    Router / Firewall (10.3.2.1) — Puertos: 443, 80, 51820
-         │
-    ┌────┴────────────────────────────────┐
-    │                                     │
-server-guissona (10.3.2.200)         ad-server (10.3.2.203)
-Raspberry Pi 4 · Debian              Windows Server
-    │                                Active Directory + DNS
-    ├── Apache2 Reverse Proxy
-    ├── WordPress + Let's Encrypt → guissona.ddns.net
-    ├── Postfix + Rainloop → correu.guissona.test
-    ├── WireGuard VPN (puerto 51820)
-    ├── Tailscale (VPN de contingencia)
-    ├── Agente Wazuh ───────────────→ siem-guissona (10.3.2.201) AWS
-    ├── Suricata IDS/IPS               Wazuh Manager + Indexer + Dashboard
-    ├── Fail2ban                       n8n SOAR → Alertas a técnicos
-    ├── Grafana + Prometheus → monitor.guissona.test
-    ├── Cliente Bacula → backup.guissona.test → SSD 500 GB
-    │
-    └── DOCKER (3 servicios)      syslog-guissona (10.3.2.202)
-        ├── Nextcloud → drive.guissona.test      Graylog · 8 GB RAM · 4 CPU
-        ├── n8n → auto.guissona.test
-        └── ProFTPD → sftp.guissona.test
+Internet (DIGI) — No-IP / guissona.ddns.net
+       |
+Router / firewall — WireGuard
+       |
+Red del laboratorio (10.3.2.0/24)
+       |
+       +-- Raspberry Pi 4 (Debian)
+       |   Apache2, BIND9, WordPress, Postfix + Rainloop
+       |   WireGuard + Tailscale
+       |   Docker: Nextcloud, n8n y ProFTPD
+       |   Wazuh Agent, Suricata IDS, Fail2ban y Lynis
+       |   Grafana, Prometheus y Bacula
+       |
+       +-- Windows Server (VirtualBox)
+       |   Active Directory, DNS y GPO
+       |
+       +-- AWS Academy EC2 (conectada por VPN)
+       |   Wazuh Manager, Indexer y Dashboard
+       |
+       +-- VM Graylog (VirtualBox, conectada por VPN)
 ```
----
 
-##  Tecnologías
+## Tecnologías
 
-### Infraestructura y Red
+### Infraestructura y red
 
-### Infraestructura y Red
-
-- **Topología:** Estrella de estrellas
-- **Servidor principal:** Raspberry Pi 4 (ARM Cortex-A72, 4 GB RAM, MicroSD de 64 GB)
-- **Sistema operativo:** Debian 12 Bookworm
-- **Red:** 10.3.2.0/24 · Switch TP-Link · Fibra DIGI
-- **DDNS:** IP dinámica → `guissona.ddns.net`
-- **Virtualización:** VirtualBox
-- **Máquina virtual:** Windows Server
-- **Servicios virtualizados:** Active Directory + DNS
+- Raspberry Pi 4 con Debian 12 como servidor principal.
+- Diseño lógico de una red en estrella de estrellas y simulación en laboratorio.
+- Windows Server virtualizado con Active Directory, DNS y políticas de grupo (GPO).
+- WireGuard como VPN principal y Tailscale como alternativa de acceso para los técnicos.
+- No-IP para DNS dinámico y Apache2 como proxy inverso.
 
 ### Servicios
 
-| Servicio | Tecnología | URL | Entorno |
-|----------|------------|-----|----------|
-| Página web corporativa | WordPress | `guissona.ddns.net` | Público |
-| Certificados SSL | Let's Encrypt | `guissona.ddns.net` | Público |
-| Correo corporativo | Postfix + Rainloop | `correu.guissona.test` | Privado |
-| Almacenamiento corporativo | Nextcloud | `drive.guissona.test` | Privado |
+| Servicio | Tecnología | Nombre utilizado en el laboratorio | Entorno |
+|---|---|---|---|
+| Web corporativa | WordPress | `guissona.ddns.net` | Público durante el proyecto |
+| Correo y webmail | Postfix + Rainloop | `correu.guissona.test` | Privado |
+| Almacenamiento | Nextcloud | `drive.guissona.test` | Privado |
 | Directorio corporativo | Active Directory | `ad-server.guissona.lan` | Interno |
-| DNS corporativo | Windows Server DNS | `ad-server.guissona.lan` | Interno |
-| FTP Seguro | ProFTPD | `sftp.guissona.test` | Privado |
+| DNS de Windows | Windows Server DNS | `ad-server.guissona.lan` | Interno |
+| DNS de servicios | BIND9 | `guissona.test` | Interno |
+| Transferencia de archivos | ProFTPD (SFTP) | `sftp.guissona.test` | Privado |
 | Monitorización | Grafana + Prometheus | `monitor.guissona.test` | Privado |
 | Copias de seguridad | Bacula + Bacularis | `backup.guissona.test` | Privado |
 | Automatización | n8n | `auto.guissona.test` | Privado |
-| DNS Interno | BIND9 | Zonas `.test` | Interno |
-| Reverse Proxy | Apache2 mod_proxy | Todos los subdominios | Interno |
-| VPN Principal | WireGuard | Puerto 51820 | Interno |
-| VPN de Respaldo | Tailscale | Contingencia | Interno |
+| SIEM | Wazuh en AWS | `siem.guissona.test` | Privado |
 
----
+Los nombres anteriores corresponden al entorno del proyecto, no a servicios actualmente disponibles.
 
-##  Ciberseguridad — SOC
+### Seguridad
 
-| Capa | Herramienta | Función |
-|------|-------------|----------|
-| **SIEM** | Wazuh (Agente → AWS) | Detección y respuesta ante incidentes en tiempo real |
-| **IDS/IPS** | Suricata | Análisis del tráfico de red y detección de intrusiones |
-| **IPS** | Fail2ban | Bloqueo automático de ataques por fuerza bruta |
-| **SOAR** | n8n | Automatización de alertas y envío de resúmenes a técnicos |
-| **Auditoría** | Lynis | Auditoría de hardening del sistema (**80/100**) |
-| **Pentesting** | Kali Linux | Pruebas internas de penetración (Nmap, Burp Suite y Nikto) |
-| **Cifrado** | SSL/TLS Let's Encrypt | Todas las comunicaciones cifradas |
+| Herramienta | Uso en el proyecto |
+|---|---|
+| Wazuh | Centralización y análisis de registros y alertas de seguridad; agente en la Raspberry Pi y servidor en AWS |
+| Suricata | IDS: detección de actividad de red y envío de registros a Wazuh |
+| Fail2ban | Bloqueo automático de IPs según intentos de autenticación registrados |
+| n8n | Automatización de notificaciones y resúmenes de alertas de Wazuh |
+| Lynis | Auditoría de configuración y hardening del servidor |
+| Kali Linux | Pruebas controladas de seguridad en nuestro laboratorio |
+| Apache y TLS | HTTPS público con Let's Encrypt; HTTPS interno con certificados autofirmados |
 
-> 💡 **Arquitectura distribuida de Wazuh:** el agente se ejecuta en la Raspberry Pi y envía todos los eventos al servidor Wazuh alojado en **AWS EC2 (10.3.2.201)**, permitiendo monitorización en tiempo real, alertas y un panel centralizado.
+### Monitorización y registros
 
----
+- **Grafana y Prometheus:** métricas del servidor y visualización mediante dashboards.
+- **Graylog:** centralización de registros en una máquina virtual desplegada por Willy y conectada al laboratorio mediante la VPN.
+- **Wireshark:** análisis del tráfico de red.
 
-## Monitorización y Registros
+### Copias de seguridad
 
-| Herramienta | Función |
-|-------------|----------|
-| Grafana | Paneles visuales de métricas del sistema |
-| Prometheus | Motor de recopilación de métricas |
-| Graylog | Centralización de registros de TODOS los servidores (servidor dedicado 10.3.2.202) |
-| Wireshark | Análisis forense del tráfico de red |
+- Bacula y Bacularis para gestionar las copias, utilizando un SSD externo de 500 GB.
+- Copias programadas diarias y semanales.
+- Prueba de recuperación realizada por Willy: eliminó la configuración del servicio DNS y comprobó que podía restaurarse desde una copia.
 
----
+## Problemas encontrados durante el despliegue
 
-##  Copias de Seguridad
+### Acceso remoto y CGNAT
 
-- **Bacula + Bacularis:** copias de seguridad empresariales (completas e incrementales).
-- **Almacenamiento:** SSD externo de 500 GB (NAS).
-- **Programación:** copias automáticas diarias y semanales.
+En un primer momento no podía establecer conexiones entrantes desde Internet porque mi conexión de DIGI estaba detrás de CGNAT. Contraté el servicio de IP única, configuré el reenvío de los puertos necesarios y utilicé No-IP para asociar la IP pública dinámica al nombre del laboratorio.
 
----
+### Cambios de IP en AWS Academy
 
+La instancia de AWS Academy tenía sesiones limitadas a cuatro horas. Su dirección pública podía cambiar al reiniciarla. Conecté la instancia al laboratorio mediante WireGuard para mantener la comunicación con Wazuh usando direcciones privadas de la VPN, en lugar de depender de la IP pública.
 
+### DNS interno y HTTPS
 
-##  Resultados Obtenidos
+El único servicio web público era WordPress mediante `guissona.ddns.net`, con un certificado de Let's Encrypt. El resto de los servicios web se resolvían bajo `*.guissona.test` mediante el DNS de la Raspberry Pi y el proxy inverso de Apache, utilizando certificados autofirmados. Los clientes remotos utilizaban ese DNS al conectarse a WireGuard.
 
-- ✅ **Puntuación de hardening con Lynis: 80/100**
-- ✅ SOC completo: Suricata + Wazuh + n8n SOAR (alertas automáticas a técnicos)
-- ✅ Arquitectura distribuida de Wazuh: agente local + servidor AWS
-- ✅ HTTPS en todos los servicios mediante Let's Encrypt y Apache2 Reverse Proxy
-- ✅ VPN redundante: WireGuard (principal) + Tailscale (contingencia)
-- ✅ Copias de seguridad automáticas diarias y semanales con Bacula sobre SSD NAS
-- ✅ Monitorización 24/7 mediante Grafana, Prometheus y Graylog
-- ✅ Documentación del proyecto con más de 90 páginas de contenido y explicación
+Durante las pruebas iniciales, también comprobamos la [resolución del dominio interno a través de Tailscale](screenshots/03-directorios-activo-dns/dns-resolucion-tailscale.png) y la [redirección de HTTP a HTTPS en Apache](screenshots/02-servicios-web/redireccion-http-https.png).
 
----
+### Automatización de alertas
 
+Además de las notificaciones de Wazuh, desarrollé un flujo de n8n que consultaba su API cada hora y utilizaba la API de Gemini para resumir los registros. Era una automatización de consulta y resumen, no de respuesta automática a incidentes.
 
+## Resultados
 
-## Contexto Académico
+- Auditoría con Lynis: índice de hardening de **80/100**.
+- 7.708 alertas registradas en Wazuh en una ventana de siete días, procedentes de actividad del sistema y pruebas de laboratorio. No equivalen a 7.708 ataques.
+- Integración de los eventos de Suricata IDS con Wazuh.
+- Acceso a los servicios internos mediante VPN, DNS y proxy inverso.
+- Validación de recuperación desde la copia de seguridad.
+- Memoria técnica y defensa del proyecto en catalán.
 
-- **Ciclo Formativo:** Sistemas Microinformáticos y Redes (SMR) — 2.º curso
-- **Centro:** IES Thos i Codina · Mataró
-- **Curso académico:** 2025–2026
-- **Calificación:** 10/10 
-- **Integrantes:** Amadou Traore Keita y Willy Anthony Machuca Sierra
+La monitorización y las pruebas se realizaron durante el proyecto, no como un servicio SOC de producción ni con disponibilidad 24/7 garantizada.
+
+## Contexto académico
+
+- **Ciclo:** Sistemas Microinformáticos y Redes (SMR), 2.º curso.
+- **Centro:** Institut Thos i Codina (Mataró).
+- **Curso académico:** 2025-2026.
+- **Finalización:** mayo de 2026.
+- **Idioma original del proyecto y la defensa:** catalán.
+- **Calificación:** 10/10.
+- **Integrantes:** Amadou Traore Keita y Willy Anthony Machuca Sierra.
+
+Más información: [Tecnure Serveis](docs/tecnure-serveis.md) · [Caso de estudio: Grup Alimentari Guissona](docs/ga-guissona.md).
+
 ---
 
 <div align="center">
-
-**Última actualización:** 29/08/2026
-
----
-
-### Author
 
 **Amadou Traore Keita**
 
